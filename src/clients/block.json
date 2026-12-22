@@ -18,7 +18,10 @@
 				"properties": {
 					"id": { "type": "number" },
 					"url": { "type": "string" },
-					"alt": { "type": "string" }
+					"alt": { "type": "string" },
+					"width": { "type": "number" },
+					"height": { "type": "number" },
+					"srcset": { "type": "string" }
 				}
 			}
 		},
@@ -29,6 +32,10 @@
 		"speedSecondsPerLogo": {
 			"type": "number",
 			"default": 2.5
+		},
+		"paused": {
+			"type": "boolean",
+			"default": false
 		}
 	},
 	"supports": {
@@ -38,5 +45,5 @@
 	},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",
-	"editorStyle": "file:./style-index.css"
+	"editorStyle": "file:./index.css"
 }

@@ -9,10 +9,12 @@ The block is built for modern WordPress editor workflows and includes controls f
 - Infinite, horizontal logo marquee
 - Multi-logo Media Library selection
 - Replace, add, remove, and reorder logos in the editor
+- Gallery selection replaces the managed logo list while preserving matching custom alt text
 - Configurable logo width and scrolling speed
-- Duplicate track for seamless looping
+- Sidebar pause control, plus hover pause behavior
+- Repeated logo sets with translation moving by exactly one set
+- Lazy-loaded images with intrinsic dimensions and responsive `srcset` data
 - Reduced-motion support that displays logos in a static wrapped layout
-- Hover-to-pause behavior
 - Full-width and anchor block supports
 - Custom `NJ Blocks` Gutenberg category
 - Translated text strings using the `clients-block` text domain
@@ -35,7 +37,7 @@ The block is built for modern WordPress editor workflows and includes controls f
 
 ### Install with ZIP packaging
 
-Include the PHP entry file, `build` directory, and any plugin assets in a ZIP archive, then install it from **Plugins > Add New Plugin > Upload Plugin**.
+Include the PHP entry file, `build` directory, and plugin assets in a ZIP archive, then install it from **Plugins > Add New Plugin > Upload Plugin**.
 
 ## Usage
 
@@ -44,14 +46,19 @@ Include the PHP entry file, `build` directory, and any plugin assets in a ZIP ar
 3. Open **Scrolling Settings** in the block sidebar to configure:
    - **Logo Width (px)**: from 80 to 300 px
    - **Seconds per Logo**: from 1 to 8 seconds
+   - **Pause marquee**: pause the animation without relying on hover
 4. When the block is selected, use the editor controls to:
    - Edit each logo's alt text
    - Replace a logo
    - Move a logo up or down
    - Remove a logo
-   - Add or manage the logo gallery
+   - Replace or manage the complete logo gallery
 
-The block renders two copies of the logo list to create a seamless infinite scroll. The duplicate copy is marked `aria-hidden` so assistive technologies do not repeat the logos.
+The logo set is repeated enough times to cover wide layouts, while the animation moves by exactly one set. The duplicate copies are marked `aria-hidden` so assistive technologies do not repeat the logos.
+
+## Preview
+
+A GIF or screenshot of the block in the WordPress editor and on the frontend should be added here before publishing to the WordPress plugin repository or a public GitHub marketplace.
 
 ## Development
 
@@ -111,12 +118,15 @@ clients-block/
 
 The animation duration is calculated from the number of logos multiplied by the selected seconds-per-logo value. Fewer logos therefore produce a shorter track, while additional logos increase the complete loop duration.
 
+## ACF vs. Native Blocks
+
+This is a native WordPress Gutenberg block. It uses `block.json`, React editor components, block attributes, and `useBlockProps`; it does not require Advanced Custom Fields (ACF). Use ACF only if you need to integrate this logo data with an existing ACF-based theme or field workflow.
+
 ## Accessibility and Motion
 
-- Primary logos retain their configured alt text; duplicate logos use empty alt text and are hidden from assistive technology.
-- The marquee pauses when hovered.
-- When `prefers-reduced-motion: reduce` is enabled, the animation is disabled and logos are rendered as a static, centered, wrapping grid.
-- The reduced-motion layout does not render the duplicate track.
+- Primary logos retain their configured alt text; duplicate logo markup uses empty alt text and is marked `aria-hidden`.
+- The marquee pauses on hover or through the **Pause marquee** block setting.
+- When `prefers-reduced-motion: reduce` is enabled, the animation is disabled and the duplicate sets remain in the markup but are hidden with CSS. The primary set is rendered as a static, centered, wrapping grid.
 
 ## Building and Distribution
 

@@ -1,7 +1,9 @@
 @keyframes njLogoScroll {
+
 	0% {
 		transform: translate3d(0, 0, 0);
 	}
+
 	100% {
 		transform: translate3d(calc(var(--logo-width, 150px) * var(--logo-count, 1) * -1), 0, 0);
 	}
@@ -21,7 +23,8 @@
 	will-change: transform;
 }
 
-.wp-block-nj-clients .clients-scroll-container:hover {
+.wp-block-nj-clients .clients-scroll-container:hover,
+.wp-block-nj-clients.is-paused .clients-scroll-container {
 	animation-play-state: paused;
 }
 
@@ -44,6 +47,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	.wp-block-nj-clients .clients-scroll-mask {
 		mask-image: none;
 		-webkit-mask-image: none;

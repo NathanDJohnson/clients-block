@@ -21,8 +21,8 @@ define( 'NJ_CLIENTS_BLOCK_DIR', plugin_dir_path( __FILE__ ) );
 add_filter(
 	'block_categories_all',
 	static function ( array $categories ): array {
-		foreach ( $categories as$category ) {
-			if ( isset( $category['slug'] ) && 'nj-blocks' ===$category['slug'] ) {
+		foreach ( $categories as $category ) {
+			if ( isset( $category['slug'] ) && 'nj-blocks' === $category['slug'] ) {
 				return $categories;
 			}
 		}
@@ -43,12 +43,9 @@ add_filter(
 add_action(
 	'init',
 	static function () {
-		foreach ( array( 'build/clients', 'build/clients/clients' ) as $rel_path ) {
-			$build_dir = NJ_CLIENTS_BLOCK_DIR . $rel_path;
-			if ( file_exists( $build_dir . '/block.json' ) && file_exists( $build_dir . '/index.asset.php' ) ) {
-				register_block_type( $build_dir );
-				return;
-			}
+		$build_dir = NJ_CLIENTS_BLOCK_DIR . 'build/clients';
+		if ( file_exists( $build_dir . '/block.json' ) && file_exists( $build_dir . '/index.asset.php' ) ) {
+			register_block_type( $build_dir );
 		}
 	}
 );

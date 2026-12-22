@@ -7,7 +7,7 @@
 		"build": "wp-scripts build",
 		"start": "wp-scripts start",
 		"lint:js": "wp-scripts lint-js src",
-		"lint:css": "wp-scripts lint-style src"
+		"lint:css": "wp-scripts lint-style src/**/*.css"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^30.0.0"
