@@ -1,0 +1,28 @@
+.wp-block-nj-clients .clients-editor-list {
+	display: grid;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.wp-block-nj-clients .clients-editor-item {
+	display: grid;
+	grid-template-columns: 64px 1fr auto;
+	gap: 12px;
+	align-items: center;
+	padding: 8px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.wp-block-nj-clients .clients-editor-item img {
+	width: 64px;
+	height: 40px;
+	object-fit: contain;
+}
+
+.wp-block-nj-clients .clients-editor-actions {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}

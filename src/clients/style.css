@@ -1,0 +1,70 @@
+@keyframes njLogoScroll {
+	0% {
+		transform: translate3d(0, 0, 0);
+	}
+	100% {
+		transform: translate3d(calc(var(--logo-width, 150px) * var(--logo-count, 1) * -1), 0, 0);
+	}
+}
+
+.wp-block-nj-clients .clients-scroll-mask {
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+	-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 85%, transparent 100%);
+}
+
+.wp-block-nj-clients .clients-scroll-container {
+	display: flex;
+	align-items: center;
+	width: max-content;
+	animation: njLogoScroll var(--logo-speed, 15s) linear infinite;
+	will-change: transform;
+}
+
+.wp-block-nj-clients .clients-scroll-container:hover {
+	animation-play-state: paused;
+}
+
+.wp-block-nj-clients .scroll-item {
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 var(--logo-width, 150px);
+	width: var(--logo-width, 150px);
+	height: 100px;
+	padding-inline: 24px;
+}
+
+.wp-block-nj-clients .scroll-item img {
+	width: auto;
+	height: 100%;
+	max-width: 100%;
+	object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.wp-block-nj-clients .clients-scroll-mask {
+		mask-image: none;
+		-webkit-mask-image: none;
+		overflow: visible;
+	}
+
+	.wp-block-nj-clients .clients-scroll-container {
+		animation: none;
+		will-change: auto;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 16px;
+		width: auto;
+	}
+
+	.wp-block-nj-clients .scroll-item {
+		padding-inline: 12px;
+	}
+
+	.wp-block-nj-clients .scroll-item[aria-hidden="true"] {
+		display: none;
+	}
+}

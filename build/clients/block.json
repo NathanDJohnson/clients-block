@@ -1,0 +1,54 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nj/clients",
+  "version": "1.0.0",
+  "title": "Clients",
+  "description": "A section to showcase scrolling client logos.",
+  "category": "nj-blocks",
+  "icon": "groups",
+  "keywords": [
+    "clients",
+    "logos",
+    "marquee"
+  ],
+  "textdomain": "clients-block",
+  "attributes": {
+    "logos": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "url": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "logoWidth": {
+      "type": "number",
+      "default": 150
+    },
+    "speedSecondsPerLogo": {
+      "type": "number",
+      "default": 2.5
+    }
+  },
+  "supports": {
+    "align": [
+      "full"
+    ],
+    "anchor": true,
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "editorStyle": "file:./style-index.css"
+}
