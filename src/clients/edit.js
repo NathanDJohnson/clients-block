@@ -11,16 +11,18 @@ import {
 	PanelBody,
 	RangeControl,
 	TextControl,
-	ToggleControl,
 } from '@wordpress/components';
 
 const getImageData = ( item ) => {
 	const sizes = item?.sizes || {};
-	const srcSet = Object.values( sizes )
-		.filter( ( size ) => size?.url && size?.width )
-		.map( ( size ) => `${ size.url } ${ size.width }w` )
+	const srcSet = Object.entries( sizes )
+		.filter(
+			( [ name, size ] ) =>
+				name !== 'thumbnail' && size?.url && size?.width
+		)
+		.map( ( [ , size ] ) => `${ size.url } ${ size.width }w` )
 		.join( ', ' );
-	const displaySize = sizes.medium || sizes.large || sizes.full || item;
+	const displaySize = sizes.medium_large || sizes.large || sizes.full || item;
 
 	return {
 		id: item.id,
@@ -37,16 +39,11 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 		logos = [],
 		logoWidth = 150,
 		speedSecondsPerLogo = 2.5,
-		paused = false,
 	} = attributes;
-	const repeatCount = Math.max(
-		2,
-		Math.ceil(
-			3840 / Math.max( logoWidth * Math.max( logos.length, 1 ), 1 )
-		)
-	);
+	const setWidth = Math.max( logoWidth * Math.max( logos.length, 1 ), 1 );
+	const repeatCount = Math.ceil( 3840 / setWidth ) + 1;
 	const blockProps = useBlockProps( {
-		className: `is-editor-preview${ paused ? ' is-paused' : '' }`,
+		className: 'is-editor-preview',
 		style: {
 			'--logo-width': `${ logoWidth }px`,
 			'--logo-count': logos.length,
@@ -88,7 +85,6 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					alt: existing?.alt || image.alt,
 				};
 			} );
-
 		setAttributes( {
 			logos: replaceExisting ? mapped : [ ...logos, ...mapped ],
 		} );
@@ -221,6 +217,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 									<img
 										src={ logo.url }
 										srcSet={ logo.srcset }
+										sizes={ `${ logoWidth }px` }
 										width={ logo.width }
 										height={ logo.height }
 										alt={ pass === 0 ? logo.alt || '' : '' }
@@ -264,16 +261,8 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						max={ 8 }
 						step={ 0.5 }
 					/>
-					<ToggleControl
-						label={ __( 'Pause marquee', 'clients-block' ) }
-						checked={ paused }
-						onChange={ ( value ) =>
-							setAttributes( { paused: value } )
-						}
-					/>
 				</PanelBody>
 			</InspectorControls>
-
 			<section { ...blockProps }>{ preview }</section>
 		</>
 	);

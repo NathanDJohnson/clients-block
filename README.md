@@ -11,7 +11,8 @@ The block is built for modern WordPress editor workflows and includes controls f
 - Replace, add, remove, and reorder logos in the editor
 - Gallery selection replaces the managed logo list while preserving matching custom alt text
 - Configurable logo width and scrolling speed
-- Sidebar pause control, plus hover pause behavior
+- Visitor-facing pause button, plus hover pause behavior
+- The pause button appears on all screen sizes and is hidden with reduced motion enabled
 - Repeated logo sets with translation moving by exactly one set
 - Lazy-loaded images with intrinsic dimensions and responsive `srcset` data
 - Reduced-motion support that displays logos in a static wrapped layout
@@ -46,7 +47,6 @@ Include the PHP entry file, `build` directory, and plugin assets in a ZIP archiv
 3. Open **Scrolling Settings** in the block sidebar to configure:
    - **Logo Width (px)**: from 80 to 300 px
    - **Seconds per Logo**: from 1 to 8 seconds
-   - **Pause marquee**: pause the animation without relying on hover
 4. When the block is selected, use the editor controls to:
    - Edit each logo's alt text
    - Replace a logo
@@ -56,9 +56,7 @@ Include the PHP entry file, `build` directory, and plugin assets in a ZIP archiv
 
 The logo set is repeated enough times to cover wide layouts, while the animation moves by exactly one set. The duplicate copies are marked `aria-hidden` so assistive technologies do not repeat the logos.
 
-## Preview
-
-A GIF or screenshot of the block in the WordPress editor and on the frontend should be added here before publishing to the WordPress plugin repository or a public GitHub marketplace.
+Visitors can also use the **Pause marquee** toggle below the block settings to pause and resume the marquee without changing the saved block settings. The pause control in the block settings and the visitor-facing pause button both control the marquee's animation state, allowing for immediate preview and interaction in the editor and on the front end.
 
 ## Development
 
@@ -120,13 +118,16 @@ The animation duration is calculated from the number of logos multiplied by the 
 
 ## ACF vs. Native Blocks
 
-This is a native WordPress Gutenberg block. It uses `block.json`, React editor components, block attributes, and `useBlockProps`; it does not require Advanced Custom Fields (ACF). Use ACF only if you need to integrate this logo data with an existing ACF-based theme or field workflow.
+I used ACF for earlier WordPress builds when a fast deadline mattered more than maintaining a fully native editing experience. ACF fields let those projects get into the editor quickly and worked well with established theme templates, but the implementation depended on field configuration, field names, and theme-side rendering.
+
+This block is a rebuild with the native WordPress API. It uses `block.json`, React editor components, block attributes, and `useBlockProps`, so the block's data and editor behavior live together instead of depending on ACF field setup. Native blocks take more initial work and require a deliberate build process, but they are more portable across themes and WordPress installs. ACF remains useful for theme-specific content models or when extending an existing ACF-based site, while this marquee is meant to be a self-contained Gutenberg block.
 
 ## Accessibility and Motion
 
 - Primary logos retain their configured alt text; duplicate logo markup uses empty alt text and is marked `aria-hidden`.
-- The marquee pauses on hover or through the **Pause marquee** block setting.
+- The marquee pauses on hover and through the **Pause animation** checkbox shown in the block's front-end markup.
 - When `prefers-reduced-motion: reduce` is enabled, the animation is disabled and the duplicate sets remain in the markup but are hidden with CSS. The primary set is rendered as a static, centered, wrapping grid.
+- The **Pause marquee** button control is accessible and announced by screen readers. It updates the `aria-pressed` state and the visible icon, conveying the current animation state.
 
 ## Building and Distribution
 
@@ -137,6 +138,14 @@ A development server is available with:
 ```bash
 npm start
 ```
+
+## Why `save.js`
+
+This block uses static rendering with `save.js` so the repository demonstrates WordPress block serialization and keeps the front end from requiring PHP template logic. It is also intentionally a standalone plugin without a server-rendered block dependency.
+
+The tradeoff is that changes to the saved markup require a Gutenberg block deprecation or reinserting existing blocks to avoid validation warnings. A small `viewScript` enhances the saved markup to let every visitor use the accessible pause button; it updates `aria-pressed`, the visible icon, and the marquee animation state without changing the saved block attributes.
+
+For production on multisite or sites with non-administrator authors, server-rendered markup with `render.php` would provide a more flexible upgrade and permissions path. Dynamic rendering is a sensible next step for a theme or plugin that needs to evolve independently of the block's serialized markup.
 
 ## License
 
