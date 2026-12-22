@@ -7,6 +7,7 @@ const initClientsPauseButtons = () => {
 			}
 
 			button.dataset.clientsPauseReady = 'true';
+			button.setAttribute( 'aria-pressed', 'false' );
 			button.addEventListener( 'click', () => {
 				const block = button.closest( '.wp-block-nj-clients' );
 				const container = block?.querySelector(
@@ -21,10 +22,6 @@ const initClientsPauseButtons = () => {
 				button.setAttribute(
 					'aria-pressed',
 					paused ? 'true' : 'false'
-				);
-				button.setAttribute(
-					'aria-label',
-					paused ? 'Play animation' : 'Pause animation'
 				);
 				container.classList.toggle( 'is-paused', paused );
 

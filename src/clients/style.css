@@ -60,11 +60,6 @@
 	animation-play-state: paused;
 }
 
-.wp-block-nj-clients .clients-scroll-container.is-paused,
-.wp-block-nj-clients .clients-scroll-container:hover {
-	animation-play-state: paused;
-}
-
 .wp-block-nj-clients .scroll-item {
 	box-sizing: border-box;
 	display: flex;
@@ -81,30 +76,6 @@
 	height: 100%;
 	max-width: 100%;
 	object-fit: contain;
-}
-
-.wp-block-nj-clients .visually-hidden {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
-}
-
-.wp-block-nj-clients .screen-reader-text {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,17 +106,5 @@
 
 	.wp-block-nj-clients .scroll-item[aria-hidden="true"] {
 		display: none;
-	}
-
-	.wp-block-nj-clients .screen-reader-text {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
 	}
 }

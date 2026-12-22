@@ -56,7 +56,7 @@ Include the PHP entry file, `build` directory, and plugin assets in a ZIP archiv
 
 The logo set is repeated enough times to cover wide layouts, while the animation moves by exactly one set. The duplicate copies are marked `aria-hidden` so assistive technologies do not repeat the logos.
 
-Visitors can also use the **Pause marquee** toggle below the block settings to pause and resume the marquee without changing the saved block settings. The pause control in the block settings and the visitor-facing pause button both control the marquee's animation state, allowing for immediate preview and interaction in the editor and on the front end.
+Every visitor can use the small **Pause animation** button on the marquee to pause or resume it. It updates `aria-pressed` and remains available on desktop and mobile, while reduced motion hides the control.
 
 ## Development
 
@@ -125,9 +125,9 @@ This block is a rebuild with the native WordPress API. It uses `block.json`, Rea
 ## Accessibility and Motion
 
 - Primary logos retain their configured alt text; duplicate logo markup uses empty alt text and is marked `aria-hidden`.
-- The marquee pauses on hover and through the **Pause animation** checkbox shown in the block's front-end markup.
+- The marquee pauses on hover and through the front-end **Pause animation** button.
+- The **Pause animation** button is named consistently, updates `aria-pressed` to convey state, and includes a visible keyboard focus outline.
 - When `prefers-reduced-motion: reduce` is enabled, the animation is disabled and the duplicate sets remain in the markup but are hidden with CSS. The primary set is rendered as a static, centered, wrapping grid.
-- The **Pause marquee** button control is accessible and announced by screen readers. It updates the `aria-pressed` state and the visible icon, conveying the current animation state.
 
 ## Building and Distribution
 

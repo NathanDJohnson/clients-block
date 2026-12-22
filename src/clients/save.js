@@ -31,10 +31,8 @@ export default function save( { attributes } ) {
 				className="clients-pause"
 				type="button"
 				aria-label="Pause animation"
-				aria-pressed="false"
 			>
 				<span aria-hidden="true">Ⅱ</span>
-				<span className="screen-reader-text">Pause animation</span>
 			</button>
 			<div className="clients-scroll-mask">
 				<div className="clients-scroll-container">
@@ -48,14 +46,12 @@ export default function save( { attributes } ) {
 								aria-hidden={ pass > 0 ? 'true' : undefined }
 							>
 								<img
+									className={ `wp-image-${ logo.id }` }
 									src={ logo.url }
-									srcSet={ logo.srcset || undefined }
-									sizes={ `${ logoWidth }px` }
 									width={ logo.width }
 									height={ logo.height }
 									alt={ pass === 0 ? logo.alt || '' : '' }
 									loading="lazy"
-									decoding="async"
 								/>
 							</div>
 						) )
