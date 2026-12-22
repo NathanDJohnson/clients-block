@@ -56,8 +56,14 @@
 	will-change: transform;
 }
 
-.wp-block-nj-clients .clients-scroll-container:hover {
+.wp-block-nj-clients .clients-scroll-container.is-paused {
 	animation-play-state: paused;
+}
+
+@media (hover: hover) {
+	.wp-block-nj-clients .clients-scroll-container:hover {
+		animation-play-state: paused;
+	}
 }
 
 .wp-block-nj-clients .scroll-item {
